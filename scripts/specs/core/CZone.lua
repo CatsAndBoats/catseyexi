@@ -108,6 +108,7 @@ end
 ---@field y? number                      # Y position. Default: 0.01
 ---@field z? number                      # Z position. Default: 0.01
 ---@field rotation? integer              # Rotation (0-255). Default: 0
+---@field groundFlag? boolean            # Client keeps the exact height sent, instead of snapping to the ground. Default: false
 ---@field look? integer|string           # Model ID (integer) or look string (e.g., "0x0000...")
 ---@field releaseIdOnDisappear? boolean  # Release target ID when entity disappears. Default: false
 ---@field entityFlags? integer           # Entity flags bitmask. Default: Uses Group/Pool ID Data
