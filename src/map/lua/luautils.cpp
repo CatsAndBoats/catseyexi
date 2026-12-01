@@ -5491,7 +5491,7 @@ CBaseEntity* GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::tabl
     PEntity->loc.p.x        = table.get_or<float>("x", 0.01);
     PEntity->loc.p.y        = table.get_or<float>("y", 0.01);
     PEntity->loc.p.z        = table.get_or<float>("z", 0.01);
-    PEntity->loc.p.moving   = 0;
+    PEntity->loc.p.moving   = table.get_or("groundFlag", false) ? 0x8000 : 0; // GroundFlag: the client keeps the height sent, instead of snapping to the ground
 
     auto name = table.get_or<std::string>("name", "");
     if (name.empty())
