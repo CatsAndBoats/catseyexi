@@ -150,7 +150,13 @@ void MapEngine::prepareWatchdog()
                 // Allow some time for logging to flush
                 std::this_thread::sleep_for(200ms);
 
-                throw std::runtime_error("Watchdog thread time exceeded. Killing process.");
+                // NOTE: Do NOT throw here. An exception escaping the watchdog thread goes to
+                // std::terminate -> abort(), which on Windows can raise a blocking error dialog
+                // and leave a hung process that never exits or restarts.
+                // Fault deliberately instead: the crash handler writes a dump (with every
+                // thread's stack, including the stuck main thread) and terminates the process.
+                crash();
+                std::_Exit(EXIT_FAILURE); // Fallback, in case the fault is somehow handled.
             }
         });
 }
